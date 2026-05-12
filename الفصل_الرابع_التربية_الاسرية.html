@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏠 الفصل الرابع - التكامل بين مؤسسات التربية الخاصة والأسرة</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+:root {
+  --peach: #FF8C69;
+  --sun: #FFD93D;
+  --pink: #FFB3C6;
+  --green: #6BCB77;
+  --cream: #FFF8F0;
+  --warm-white: #FFFDF7;
+  --coral: #FF6B6B;
+  --lavender: #C9B8FF;
+  --sky: #87CEEB;
+  --mint: #98F5E1;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: var(--cream);
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(255,185,105,0.15) 0%, transparent 50%),
+    radial-gradient(circle at 90% 80%, rgba(107,203,119,0.15) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(255,179,198,0.1) 0%, transparent 70%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== HEADER ===== */
+.hero {
+  background: linear-gradient(135deg, #FF8C69 0%, #FFD93D 40%, #FFB3C6 70%, #6BCB77 100%);
+  padding: 40px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 20px,
+    rgba(255,255,255,0.05) 20px,
+    rgba(255,255,255,0.05) 40px
+  );
+  animation: bgMove 20s linear infinite;
+}
+
+@keyframes bgMove { to { transform: translate(40px, 40px); } }
+
+.hero-emoji { font-size: clamp(50px, 10vw, 80px); display: block; margin-bottom: 10px; animation: bounce 2s ease-in-out infinite; }
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-15px)} }
+
+.hero h1 {
+  font-size: clamp(22px, 5vw, 42px);
+  color: white;
+  text-shadow: 3px 3px 0px rgba(0,0,0,0.15);
+  font-weight: 900;
+  position: relative;
+  z-index: 1;
+}
+
+.hero p {
+  color: rgba(255,255,255,0.95);
+  font-size: clamp(14px, 3vw, 18px);
+  margin-top: 10px;
+  font-weight: 500;
+  position: relative;
+  z-index: 1;
+}
+
+.floating-emojis {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.fe {
+  position: absolute;
+  font-size: 30px;
+  animation: floatAround 8s ease-in-out infinite;
+  opacity: 0.6;
+}
+
+.fe:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+.fe:nth-child(2) { top: 60%; left: 8%; animation-delay: 1s; }
+.fe:nth-child(3) { top: 20%; right: 5%; animation-delay: 2s; }
+.fe:nth-child(4) { top: 70%; right: 10%; animation-delay: 3s; }
+.fe:nth-child(5) { top: 40%; left: 15%; animation-delay: 1.5s; }
+
+@keyframes floatAround {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-20px) rotate(10deg); }
+  66% { transform: translateY(10px) rotate(-10deg); }
+}
+
+/* ===== NAV ===== */
+.nav-bar {
+  background: white;
+  padding: 12px 15px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  scrollbar-width: none;
+}
+
+.nav-bar::-webkit-scrollbar { display: none; }
+
+.nav-btn {
+  background: var(--cream);
+  border: 2px solid #FFD93D;
+  border-radius: 25px;
+  padding: 8px 16px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #555;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-btn:hover, .nav-btn.active {
+  background: linear-gradient(135deg, #FFD93D, #FF8C69);
+  color: white;
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255,140,105,0.4);
+}
+
+/* ===== SECTIONS ===== */
+.section { display: none; padding: 20px 15px; max-width: 900px; margin: 0 auto; }
+.section.active { display: block; }
+
+/* ===== ROOM CARD ===== */
+.room-card {
+  background: white;
+  border-radius: 24px;
+  padding: 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  border: 3px solid transparent;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.room-card::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 150px;
+  height: 150px;
+  border-radius: 0 0 0 150px;
+  opacity: 0.15;
+}
+
+.room-card.peach { border-color: var(--peach); }
+.room-card.peach::before { background: var(--peach); }
+.room-card.yellow { border-color: var(--sun); }
+.room-card.yellow::before { background: var(--sun); }
+.room-card.pink { border-color: var(--pink); }
+.room-card.pink::before { background: var(--pink); }
+.room-card.green { border-color: var(--green); }
+.room-card.green::before { background: var(--green); }
+.room-card.lavender { border-color: var(--lavender); }
+.room-card.lavender::before { background: var(--lavender); }
+.room-card.sky { border-color: var(--sky); }
+.room-card.sky::before { background: var(--sky); }
+
+.room-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+}
+
+.room-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.room-emoji { font-size: 45px; }
+
+.room-title {
+  font-size: clamp(18px, 4vw, 24px);
+  font-weight: 800;
+  color: #333;
+  line-height: 1.3;
+}
+
+.room-subtitle {
+  font-size: 13px;
+  color: #888;
+  margin-top: 3px;
+  font-weight: 500;
+}
+
+/* ===== MIND MAP ===== */
+.mind-map {
+  background: linear-gradient(135deg, #FFF8F0, #FFF0F5);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 18px;
+  border: 2px dashed #FFB3C6;
+}
+
+.mind-map-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #FF6B6B;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mind-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mind-tag {
+  background: white;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border: 2px solid;
+  transition: transform 0.2s;
+  cursor: default;
+}
+
+.mind-tag:hover { transform: scale(1.08); }
+.mind-tag.t1 { border-color: var(--peach); color: var(--peach); }
+.mind-tag.t2 { border-color: var(--sun); color: #B8860B; }
+.mind-tag.t3 { border-color: var(--green); color: #2E8B57; }
+.mind-tag.t4 { border-color: var(--pink); color: #C71585; }
+.mind-tag.t5 { border-color: var(--lavender); color: #6B46C1; }
+.mind-tag.t6 { border-color: var(--sky); color: #1E6B8B; }
+
+/* ===== CONTENT ===== */
+.content-block {
+  background: var(--warm-white);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.content-block h3 {
+  font-size: 16px;
+  font-weight: 800;
+  color: #333;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.content-block p {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #555;
+  text-align: justify;
+}
+
+.highlight-box {
+  background: linear-gradient(135deg, #FFD93D22, #FF8C6922);
+  border-right: 4px solid var(--peach);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 12px 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #444;
+}
+
+.info-list {
+  list-style: none;
+  margin: 10px 0;
+}
+
+.info-list li {
+  padding: 8px 0;
+  padding-right: 25px;
+  border-bottom: 1px dashed #eee;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #555;
+  position: relative;
+}
+
+.info-list li:last-child { border-bottom: none; }
+.info-list li::before {
+  content: '✨';
+  position: absolute;
+  right: 0;
+  font-size: 14px;
+}
+
+/* ===== BELL INFO ===== */
+.bell-container {
+  text-align: center;
+  margin: 15px 0;
+}
+
+.bell-btn {
+  background: linear-gradient(135deg, #FFD93D, #FF8C69);
+  border: none;
+  border-radius: 50px;
+  padding: 12px 25px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 5px 20px rgba(255,140,105,0.35);
+  transition: all 0.3s;
+  position: relative;
+}
+
+.bell-btn:hover { transform: scale(1.05); box-shadow: 0 8px 25px rgba(255,140,105,0.5); }
+.bell-btn .bell-icon { font-size: 20px; animation: bellRing 2s ease-in-out infinite; }
+@keyframes bellRing {
+  0%,100%{transform:rotate(0)} 25%{transform:rotate(15deg)} 75%{transform:rotate(-15deg)}
+}
+
+.bell-info {
+  display: none;
+  background: white;
+  border-radius: 16px;
+  padding: 18px;
+  margin-top: 12px;
+  border: 3px solid var(--sun);
+  box-shadow: 0 8px 25px rgba(255,217,61,0.3);
+  text-align: right;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #555;
+  animation: popIn 0.4s cubic-bezier(0.68,-0.55,0.265,1.55);
+}
+
+.bell-info.show { display: block; }
+@keyframes popIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ===== SCIENTIST WINDOW ===== */
+.scientist-btn {
+  background: linear-gradient(135deg, var(--lavender), #C9B8FF);
+  border: none;
+  border-radius: 15px;
+  padding: 12px 20px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 5px;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(201,184,255,0.4);
+}
+
+.scientist-btn:hover { transform: translateY(-3px); }
+
+.scientist-window {
+  display: none;
+  background: linear-gradient(135deg, #F8F4FF, #FFF0F8);
+  border-radius: 16px;
+  padding: 20px;
+  margin-top: 10px;
+  border: 3px solid var(--lavender);
+  animation: slideDown 0.4s ease;
+}
+
+.scientist-window.show { display: block; }
+@keyframes slideDown {
+  0% { opacity: 0; transform: translateY(-20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.scientist-window .sci-name {
+  font-size: 18px;
+  font-weight: 900;
+  color: #6B46C1;
+  margin-bottom: 8px;
+}
+
+.scientist-window .sci-info {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #555;
+}
+
+/* ===== QUIZ SECTION ===== */
+.quiz-intro {
+  text-align: center;
+  padding: 30px 20px;
+  background: linear-gradient(135deg, #FF8C69 0%, #FFD93D 100%);
+  border-radius: 24px;
+  margin-bottom: 20px;
+  color: white;
+}
+
+.quiz-intro h2 {
+  font-size: clamp(22px, 5vw, 32px);
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.quiz-intro p { font-size: 15px; opacity: 0.9; }
+
+.quiz-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.quiz-tab {
+  flex: 1;
+  min-width: 100px;
+  background: white;
+  border: 3px solid #ddd;
+  border-radius: 15px;
+  padding: 12px 8px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: center;
+}
+
+.quiz-tab:hover, .quiz-tab.active {
+  border-color: var(--peach);
+  background: linear-gradient(135deg, #FF8C6920, #FFD93D20);
+  color: var(--peach);
+}
+
+.quiz-panel { display: none; }
+.quiz-panel.active { display: block; }
+
+/* TRUE/FALSE */
+.tf-card {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+  border: 2px solid #f0f0f0;
+  transition: all 0.3s;
+}
+
+.tf-card:hover { border-color: var(--pink); }
+
+.tf-question {
+  font-size: 15px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.tf-question span.qnum {
+  background: linear-gradient(135deg, #FF8C69, #FFD93D);
+  color: white;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+.tf-btns {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.tf-btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.tf-btn.true-btn { background: #E8F5E9; color: #2E7D32; border: 2px solid #A5D6A7; }
+.tf-btn.false-btn { background: #FFEBEE; color: #C62828; border: 2px solid #EF9A9A; }
+.tf-btn.true-btn:hover { background: #C8E6C9; transform: scale(1.03); }
+.tf-btn.false-btn:hover { background: #FFCDD2; transform: scale(1.03); }
+.tf-btn.selected-correct { background: #66BB6A; color: white; border-color: #43A047; }
+.tf-btn.selected-wrong { background: #EF5350; color: white; border-color: #E53935; }
+
+/* BUBBLE REVEAL */
+.answer-bubble {
+  display: none;
+  position: relative;
+  text-align: center;
+  padding: 15px;
+  margin-top: 10px;
+}
+
+.answer-bubble.show { display: block; animation: bubblePop 0.6s cubic-bezier(0.68,-0.55,0.265,1.55); }
+@keyframes bubblePop {
+  0% { transform: scale(0) rotate(-10deg); opacity: 0; }
+  60% { transform: scale(1.15) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.bubble-inner {
+  display: inline-block;
+  background: linear-gradient(135deg, #FF8C69, #FFD93D);
+  border-radius: 25px;
+  padding: 15px 25px;
+  color: white;
+  font-weight: 700;
+  font-size: 15px;
+  position: relative;
+  box-shadow: 0 8px 25px rgba(255,140,105,0.4);
+  max-width: 100%;
+  text-align: right;
+  line-height: 1.6;
+}
+
+.bubble-inner::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  right: 30px;
+  border-width: 15px 10px 0;
+  border-style: solid;
+  border-color: #FFD93D transparent transparent;
+}
+
+.stars-container {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.star-particle {
+  position: fixed;
+  font-size: 25px;
+  animation: starFloat 1.5s ease-out forwards;
+}
+
+@keyframes starFloat {
+  0% { transform: translateY(0) scale(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-200px) scale(1.5) rotate(720deg); opacity: 0; }
+}
+
+/* MCQ */
+.mcq-card {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+  border: 2px solid #f0f0f0;
+}
+
+.mcq-question {
+  font-size: 15px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.mcq-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mcq-option {
+  padding: 12px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+  transition: all 0.3s;
+  text-align: right;
+  background: #fafafa;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mcq-option:hover { border-color: var(--peach); background: #FFF5F0; color: #333; transform: translateX(-3px); }
+.mcq-option.correct { background: #E8F5E9; border-color: #66BB6A; color: #2E7D32; }
+.mcq-option.wrong { background: #FFEBEE; border-color: #EF5350; color: #C62828; }
+.mcq-option.revealed { pointer-events: none; }
+
+.option-letter {
+  background: linear-gradient(135deg, var(--peach), var(--sun));
+  color: white;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* GIFT BOX */
+.gift-reveal-btn {
+  background: linear-gradient(135deg, #FF6B6B, #FF8C69);
+  border: none;
+  border-radius: 15px;
+  padding: 10px 20px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gift-reveal-btn:hover { transform: scale(1.05); }
+
+.gift-box {
+  display: none;
+  background: linear-gradient(135deg, #FFF8E1, #FFF3E0);
+  border-radius: 16px;
+  padding: 18px;
+  margin-top: 12px;
+  border: 3px solid var(--sun);
+  animation: giftOpen 0.7s cubic-bezier(0.68,-0.55,0.265,1.55);
+  position: relative;
+  overflow: hidden;
+}
+
+.gift-box::before {
+  content: '🎁✨🌟💫⭐';
+  position: absolute;
+  top: 5px;
+  right: 10px;
+  font-size: 16px;
+  letter-spacing: 3px;
+}
+
+.gift-box.show { display: block; }
+@keyframes giftOpen {
+  0% { transform: scale(0.5) rotate(-5deg); opacity: 0; }
+  70% { transform: scale(1.05) rotate(2deg); }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+.gift-box p {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #555;
+  margin-top: 20px;
+}
+
+/* FLIP CARDS */
+.flip-card-container {
+  perspective: 1000px;
+  margin-bottom: 20px;
+}
+
+.flip-card {
+  width: 100%;
+  min-height: 200px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+  cursor: pointer;
+}
+
+.flip-card.flipped { transform: rotateY(180deg); }
+
+.flip-front, .flip-back {
+  position: absolute;
+  width: 100%;
+  min-height: 200px;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.flip-front {
+  background: linear-gradient(135deg, #FF8C69, #FFD93D);
+  color: white;
+}
+
+.flip-front .flip-emoji { font-size: 50px; margin-bottom: 15px; }
+.flip-front h3 { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+.flip-front p { font-size: 14px; opacity: 0.9; line-height: 1.6; }
+.flip-front .tap-hint { font-size: 12px; opacity: 0.7; margin-top: 15px; }
+
+.flip-back {
+  background: linear-gradient(135deg, #6BCB77, #87CEEB);
+  color: white;
+  transform: rotateY(180deg);
+}
+
+.flip-back h3 { font-size: 17px; font-weight: 800; margin-bottom: 12px; }
+.flip-back p { font-size: 13px; line-height: 1.8; text-align: right; }
+
+/* ===== SCORE ===== */
+.score-display {
+  text-align: center;
+  background: linear-gradient(135deg, #6BCB77, #87CEEB);
+  border-radius: 20px;
+  padding: 20px;
+  margin: 20px 0;
+  color: white;
+}
+
+.score-number {
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* ===== PROGRESS ===== */
+.progress-bar-container {
+  background: #eee;
+  border-radius: 20px;
+  height: 8px;
+  margin: 10px 0;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(135deg, #FF8C69, #FFD93D);
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+
+/* ABOUT ME */
+.about-section {
+  background: linear-gradient(135deg, #FFF8F0, #FFF0F8);
+  border-radius: 20px;
+  padding: 25px;
+  text-align: center;
+  margin-bottom: 20px;
+  border: 3px solid var(--pink);
+}
+
+.about-emoji { font-size: 60px; display: block; margin-bottom: 15px; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+  .room-card { padding: 18px; }
+  .tf-btns { flex-direction: column; }
+  .quiz-tabs { gap: 5px; }
+  .quiz-tab { padding: 10px 5px; font-size: 12px; }
+  .flip-front, .flip-back { min-height: 220px; }
+}
+
+/* Section titles */
+.section-title {
+  text-align: center;
+  font-size: clamp(20px, 5vw, 28px);
+  font-weight: 900;
+  color: #333;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.divider {
+  border: none;
+  height: 3px;
+  background: linear-gradient(135deg, #FF8C69, #FFD93D, #FFB3C6, #6BCB77);
+  border-radius: 3px;
+  margin: 20px 0;
+}
+
+.researcher-card {
+  background: white;
+  border-radius: 16px;
+  padding: 15px 18px;
+  margin-bottom: 12px;
+  border: 2px solid var(--lavender);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.researcher-emoji { font-size: 35px; flex-shrink: 0; }
+.researcher-name { font-size: 15px; font-weight: 800; color: #6B46C1; margin-bottom: 5px; }
+.researcher-info { font-size: 13px; line-height: 1.7; color: #555; }
+
+/* communication method cards */
+.method-card {
+  background: white;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 12px;
+  border-right: 5px solid var(--peach);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.method-card h4 {
+  font-size: 16px;
+  font-weight: 800;
+  color: #FF6B6B;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.method-card p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #555;
+}
+
+/* media card */
+.media-card {
+  background: white;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 12px;
+  border-right: 5px solid var(--sky);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.media-card h4 {
+  font-size: 16px;
+  font-weight: 800;
+  color: #1E6B8B;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.media-card p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #555;
+}
+
+.tip-box {
+  background: linear-gradient(135deg, #E8F5E9, #F1F8E9);
+  border-radius: 14px;
+  padding: 15px;
+  margin: 10px 0;
+  border: 2px solid #A5D6A7;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #2E7D32;
+}
+
+/* numbered steps */
+.steps-list {
+  list-style: none;
+  counter-reset: step-counter;
+}
+
+.steps-list li {
+  counter-increment: step-counter;
+  padding: 10px 0 10px 0;
+  border-bottom: 1px dashed #e0e0e0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #555;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.steps-list li:last-child { border-bottom: none; }
+
+.step-num {
+  background: linear-gradient(135deg, #FF8C69, #FFD93D);
+  color: white;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- Stars container -->
+<div class="stars-container" id="starsContainer"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="floating-emojis">
+    <span class="fe">🏫</span>
+    <span class="fe">📚</span>
+    <span class="fe">👨‍👩‍👧</span>
+    <span class="fe">🌸</span>
+    <span class="fe">⭐</span>
+  </div>
+  <span class="hero-emoji">🏠</span>
+  <h1>الفصل الرابع</h1>
+  <p>التكامل بين مؤسسات التربية الخاصة والأسرة 🌟</p>
+  <p style="margin-top:8px; font-size:13px; opacity:0.85;">د. دعاء عطا الله • التربية الأسرية 2026</p>
+</div>
+
+<!-- NAV -->
+<div class="nav-bar">
+  <button class="nav-btn active" onclick="showSection('s1', this)">🏡 الغرفة الرئيسية</button>
+  <button class="nav-btn" onclick="showSection('s2', this)">🍼 غرفة الحضانة</button>
+  <button class="nav-btn" onclick="showSection('s3', this)">🕌 القاعة الدينية</button>
+  <button class="nav-btn" onclick="showSection('s4', this)">📺 غرفة الإعلام</button>
+  <button class="nav-btn" onclick="showSection('s5', this)">📞 وسائل التواصل</button>
+  <button class="nav-btn" onclick="showSection('s6', this)">🎯 تحدي الأسئلة</button>
+</div>
+
+<!-- ==================== SECTION 1: غرفة رئيسية ==================== -->
+<div class="section active" id="s1">
+  <div class="section-title">🏡 الغرفة الرئيسية — مدخل الفصل</div>
+
+  <div class="room-card peach">
+    <div class="room-header">
+      <span class="room-emoji">👶</span>
+      <div>
+        <div class="room-title">مرحلة الطفولة المبكرة</div>
+        <div class="room-subtitle">أساس كل مراحل الحياة</div>
+      </div>
+    </div>
+    <div class="mind-map">
+      <div class="mind-map-title">🗺️ الخريطة الذهنية السريعة</div>
+      <div class="mind-tags">
+        <span class="mind-tag t1">أهم المراحل العمرية</span>
+        <span class="mind-tag t2">تؤثر على شخصية الإنسان</span>
+        <span class="mind-tag t3">فلسفتان رئيسيتان</span>
+        <span class="mind-tag t4">التدخل التربوي المبكر</span>
+        <span class="mind-tag t5">0-8 سنوات مرحلة متصلة</span>
+        <span class="mind-tag t6">مؤسسات داعمة متعددة</span>
+      </div>
+    </div>
+    <div class="content-block">
+      <h3>📖 لماذا الطفولة المبكرة؟</h3>
+      <p>تشكّل مرحلة الطفولة المبكرة أهم المراحل العمرية على الإطلاق، لما لها من تأثير عميق على سائر المراحل الأخرى وعلى تكوين شخصية الإنسان. لذلك تستحق أعلى درجات الرعاية والتربية على أسس علمية متخصصة.</p>
+    </div>
+    <div class="highlight-box">
+      <strong>⚡ الفلسفتان الرئيسيتان في رعاية الطفل:</strong><br><br>
+      <strong>الفلسفة الأولى 🌱:</strong> تعتبر الطفولة المبكرة مرحلة قائمة بذاتها، لها احتياجاتها الخاصة ومسار نموها المحدد، حيث يتفاعل الطفل مع العالم الخارجي بقوة داخلية ودوافع ذاتية.<br><br>
+      <strong>الفلسفة الثانية 🎯:</strong> ضرورة "التدخل التربوي المبكر" لأن السنوات الخمس الأولى تتسم بأسرع معدلات النمو العقلي، ولا يجوز إهدار هذه الفرصة الذهبية.
+    </div>
+  </div>
+
+  <div class="room-card yellow">
+    <div class="room-header">
+      <span class="room-emoji">🏛️</span>
+      <div>
+        <div class="room-title">المؤسسات التربوية الداعمة</div>
+        <div class="room-subtitle">الشركاء في تربية الطفل</div>
+      </div>
+    </div>
+    <p style="font-size:14px; color:#555; line-height:1.8; margin-bottom:15px;">ظهرت حاجة الأسرة لوكالات تنشئة اجتماعية تكملها في رعاية طفلها. هذه المؤسسات متعددة الأشكال ومختلفة الأنماط وتختلف باختلاف مراحل عمر الإنسان وظروفه وبيئته:</p>
+    <ul class="info-list">
+      <li>🏫 المؤسسات التربوية المدرسية: من الحضانة ورياض الأطفال حتى الجامعة</li>
+      <li>🕌 المؤسسات الدينية: المسجد والكنيسة والمعبد</li>
+      <li>📺 الإعلام: المقروء والمسموع والمرئي</li>
+      <li>👫 مجموعة الأصدقاء: الصحبة والشلة وتأثيرها على القيم</li>
+    </ul>
+
+    <div class="bell-container">
+      <button class="bell-btn" onclick="toggleBell('bell1')">
+        <span class="bell-icon">🔔</span>
+        اضغط لمعلومة مهمة حول الصدمة التربوية!
+      </button>
+      <div class="bell-info" id="bell1">
+        <strong>⚠️ الصدمة التربوية</strong><br><br>
+        مرحلة دور الحضانة والروضة والسنوات الأولى من التعليم الابتدائي (0-8 سنوات) مرحلة متصلة. إذا وُجد انفصال بين هذه المراحل، فإن الطفل يُصاب بـ <strong>"صدمة تربوية"</strong> تجعله يتعامل مع الخبرات الجديدة كأنها لا رابط لها بما تعلمه سابقاً، مما يُهدر قدراته والثروات القومية المستثمرة في تعليمه! 😱
+      </div>
+    </div>
+  </div>
+
+  <div class="room-card green">
+    <div class="room-header">
+      <span class="room-emoji">🤝</span>
+      <div>
+        <div class="room-title">أهمية التكامل بين الأسرة والمؤسسات</div>
+        <div class="room-subtitle">لماذا التعاون ضرورة وليس خياراً؟</div>
+      </div>
+    </div>
+    <div class="content-block">
+      <h3>🎯 ما الذي يتحقق بالتكامل؟</h3>
+      <p>التكامل بين الأسرة والحضانة والروضة هو مبدأ أساسي لتحقيق الهدف المنشود من عملية التربية. الهدف هو: <em>"إعداد الفرد ليحيا حياة كاملة، ويعيش سعيداً محباً لوطنه، قوياً في جسمه، كاملاً في خلقه، سليماً في تفكيره، رقيقاً في شعوره، ماهراً في عمله، متعاوناً مع غيره."</em></p>
+    </div>
+    <ul class="info-list">
+      <li>📈 تنمية التفكير الابتكاري للطفل كما أثبتت دراسة أحمد عبد اللطيف</li>
+      <li>🎨 تنمية السلوك التكيفي ونضج المهارات الاجتماعية</li>
+      <li>🧠 التنبؤ بالإنجازات والكفاءة الممهِّدة للدراسة الأكاديمية</li>
+      <li>💪 اكتساب العادات والقيم والمعايير الاجتماعية الصحيحة</li>
+      <li>🌟 اكتشاف الطفل الموهوب أو الذي يعاني من مشكلة في النمو مبكراً</li>
+    </ul>
+  </div>
+
+  <div class="room-card lavender">
+    <div class="room-header">
+      <span class="room-emoji">👩‍🔬</span>
+      <div>
+        <div class="room-title">نافذة العلماء والباحثين</div>
+        <div class="room-subtitle">اكتشف من قالها!</div>
+      </div>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+      <button class="scientist-btn" onclick="toggleScientist('sci1')">🔬 أحمد عبد اللطيف</button>
+      <button class="scientist-btn" onclick="toggleScientist('sci2')">📚 محمد الشيحى</button>
+      <button class="scientist-btn" onclick="toggleScientist('sci3')">🌸 هدى الناشف</button>
+      <button class="scientist-btn" onclick="toggleScientist('sci4')">🔍 بانايوتاي وآخرون</button>
+    </div>
+    <div class="scientist-window" id="sci1">
+      <div class="sci-name">🔬 أحمد عبد اللطيف</div>
+      <div class="sci-info">أثبت في دراسته أن العلاقة الإيجابية التكاملية بين الأسرة والحضانة والروضة من العوامل الهامة لتنمية <strong>التفكير الابتكاري</strong> لدى الطفل. كما شدّد على أهمية إعداد المعلمات باعتبارهن حجر الزاوية في نجاح أو فشل الحضانة والروضة.</div>
+    </div>
+    <div class="scientist-window" id="sci2">
+      <div class="sci-name">📚 محمد الشيحى</div>
+      <div class="sci-info">أوصى بأهمية تزويد مربية الحضانة ومعلمة الروضة ومعلمي ذوي الاحتياجات الخاصة للآباء والأمهات بنسخ من البرامج المقدمة للطفل والإجراءات المتبعة. وأكد أن مجرد تزويد الأولياء بالبرامج لا يكفي، بل يجب أن يكون لهم <strong>دور إيجابي فعلي</strong> في تنفيذ البرامج.</div>
+    </div>
+    <div class="scientist-window" id="sci3">
+      <div class="sci-name">🌸 هدى الناشف</div>
+      <div class="sci-info">نادت بمبدأ <strong>مد جسور التعاون مع أولياء الأمور</strong> وإشراكهم فعلياً في تخطيط وتنفيذ الأنشطة التي يقوم بها أطفالهم. وأكدت أن التربية لا تكتمل إلا من خلال هذه الشراكة الفعلية.</div>
+    </div>
+    <div class="scientist-window" id="sci4">
+      <div class="sci-name">🔍 بانايوتاي - مانتزيكوبولوس وآخرون</div>
+      <div class="sci-info">في دراستهم حول تحليل المتغيرات الشخصية والاجتماعية كتنبؤات للكفاءة الممهِّدة للدراسة الأكاديمية، أثبتوا أن <strong>تدخل الآباء مع أبنائهم وتفاعلهم</strong> واستمرارية وتكامل ممارسة النشاطات التعليمية في المنزل، هي من أفضل المتغيرات البنّاءة لإنجازات الأطفال والكفاءة الأكاديمية.</div>
+    </div>
+  </div>
+
+  <div class="room-card sky">
+    <div class="room-header">
+      <span class="room-emoji">⚖️</span>
+      <div>
+        <div class="room-title">حقوق الأسرة في الشراكة التعليمية</div>
+        <div class="room-subtitle">ماذا يحق للأسرة أن تعرف وتفعل؟</div>
+      </div>
+    </div>
+    <div class="content-block">
+      <h3>🏛️ مفهوم الشراكة بين المدرسة والأسرة</h3>
+      <p>الشراكة هي <strong>اتفاقية بين المدرسة والأسرة</strong> من أجل تنفيذ الخطة التعليمية واتخاذ القرارات التي تصب في مصلحة الطالب بشكل مباشر. ولها تأثير واضح على جودة وتحسين العملية التعليمية.</p>
+    </div>
+    <ul class="info-list">
+      <li>✅ موافقة الأسرة قبل وضع الطفل في برامج التربية الخاصة</li>
+      <li>📋 عرض السجلات والتقارير الخاصة بالطفل</li>
+      <li>🔔 إشعار الأسرة فيما يخص: التشخيص، التقييم، الخطة التعليمية الفردية</li>
+      <li>🗳️ مشاركة الأسرة في اتخاذ القرار فيما يخص الطالب</li>
+      <li>📖 الحق في معرفة آلية تقديم الشكوى والجهات المسؤولة</li>
+      <li>🏋️ تزويد الأسرة بالتدريبات اللازمة للتعامل مع الطفل</li>
+      <li>🤝 التواصل الجيد والاحترام المتبادل والسرية التامة</li>
+      <li>📝 الاشتراك في التخطيط للبرنامج العلاجي/التعليمي</li>
+    </ul>
+  </div>
+
+  <div class="room-card pink">
+    <div class="room-header">
+      <span class="room-emoji">📋</span>
+      <div>
+        <div class="room-title">مسؤوليات الأسرة عند تنفيذ الخطة العلاجية</div>
+        <div class="room-subtitle">دور الأسرة الفعّال في النجاح</div>
+      </div>
+    </div>
+    <ol class="steps-list">
+      <li><span class="step-num">1</span>قبل الحضور للاجتماع: تحدد الأسرة المهارات التي ترغب أن يتعلمها طفلها</li>
+      <li><span class="step-num">2</span>أثناء الاجتماع: تقديم المعلومات اللازمة مثل السجلات الطبية والمدرسية ونتائج التقييم الطبي</li>
+      <li><span class="step-num">3</span>تقديم ومناقشة أمثلة واقعية من حياة الطفل لتوضيح قدراته</li>
+      <li><span class="step-num">4</span>مناقشة الطرق الفعالة التي تستخدمها للتعامل مع مشاكل طفلها</li>
+      <li><span class="step-num">5</span>السؤال عما يجب فعله في المنزل لدعم البرنامج العلاجي التعليمي</li>
+      <li><span class="step-num">6</span>إذا لم تلاحظ الأسرة أي تقدم في مستوى الطفل، تناقش ذلك مع إدارة مؤسسة التربية الخاصة</li>
+    </ol>
+    <div class="tip-box">
+      💡 <strong>نصيحة ذهبية:</strong> الأسرة التي تنضم إلى مجموعة من الأسر التي تشاركها نفس الظروف، تحصل على دعم أكبر وتبادل خبرات يفيدها في تربية طفلها!
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SECTION 2: غرفة الحضانة ==================== -->
+<div class="section" id="s2">
+  <div class="section-title">🍼 غرفة الحضانة — الحضانة ودورها</div>
+
+  <div class="room-card peach">
+    <div class="room-header">
+      <span class="room-emoji">🏫</span>
+      <div>
+        <div class="room-title">دار الحضانة — الركيزة الأساسية</div>
+        <div class="room-subtitle">أكثر من مجرد مكان لرعاية الأطفال</div>
+      </div>
+    </div>
+    <div class="mind-map">
+      <div class="mind-map-title">🗺️ ما تقدمه الحضانة؟</div>
+      <div class="mind-tags">
+        <span class="mind-tag t1">الرعاية التربوية</span>
+        <span class="mind-tag t2">الخدمات الترفيهية</span>
+        <span class="mind-tag t3">الخدمات الصحية</span>
+        <span class="mind-tag t4">خدمات أسرية</span>
+        <span class="mind-tag t5">تقييم نمائي مستمر</span>
+        <span class="mind-tag t6">دعم مستمر للأسرة</span>
+      </div>
+    </div>
+    <div class="content-block">
+      <h3>🌟 دور الحضانة كمركز إشعاع للأسرة والمجتمع</h3>
+      <p>دار الحضانة ليست مؤسسة تربوية فقط لرعاية وتربية الأطفال، بل هي أيضاً تمثّل دوراً حيوياً للأسرة من حيث توجيهها وتوعيتها بالأساليب الصائبة في رعاية طفلها وحسن التعامل مع مشكلاته.</p>
+    </div>
+    <ul class="info-list">
+      <li>📚 تدرس وتستوعب أهداف تربية الطفل من منظور المجتمع والأسرة</li>
+      <li>🎨 تعمل على تحقيق هذه الأهداف عبر برامج وأنشطة مخططة من المتخصصين</li>
+      <li>👨‍👩‍👧 تدعو الأسرة للمشاركة في تخطيط البرامج</li>
+      <li>📊 تُوعّي الأسرة بنتائج التقويم النمائي المستمر لطفلها</li>
+      <li>🔍 تساعد على اكتشاف الطفل الموهوب أو الذي يعاني من مشكلة</li>
+      <li>⚡ تُبرز أهمية التدخل المبكر في حل المشكلات قبل تفاقمها</li>
+    </ul>
+  </div>
+
+  <div class="room-card yellow">
+    <div class="room-header">
+      <span class="room-emoji">📡</span>
+      <div>
+        <div class="room-title">عملية الاتصال — حجر الزاوية</div>
+        <div class="room-subtitle">كيف يتم التواصل بين الأسرة والحضانة؟</div>
+      </div>
+    </div>
+    <div class="content-block">
+      <h3>🔄 تعريف الاتصال</h3>
+      <p>الاتصال يعني <strong>"عملية نقل وتبادل الأفكار، والرغبات، والمشاعر بين الأفراد لتحقيق أهداف عامة وخاصة."</strong> هي عملية أخذ وعطاء تعتبر حجر الزاوية لنجاح العملية التربوية.</p>
+    </div>
+    <div class="highlight-box">
+      <strong>🧩 محاور عملية الاتصال:</strong><br><br>
+      أ. <strong>مُرسِل:</strong> مربية الحضانة ومعلمة الروضة ومعلم ذوي الاحتياجات الخاصة<br>
+      ب. <strong>رسالة:</strong> الموضوع أو المحتوى (شفوي أو مكتوب أو مرسوم)<br>
+      ج. <strong>مستقبل:</strong> الجمهور المستهدف (الأسرة وأولياء الأمور)<br>
+      د. <strong>الأثر:</strong> ما يمكن أن تحدثه الرسالة في الجمهور<br>
+      هـ. <strong>رد الفعل:</strong> استجابة الجمهور — هل تحقق الهدف؟
+    </div>
+
+    <div class="bell-container">
+      <button class="bell-btn" onclick="toggleBell('bell2')">
+        <span class="bell-icon">🔔</span>
+        أهداف الاتصال بين الأسرة والحضانة!
+      </button>
+      <div class="bell-info" id="bell2">
+        <strong>🎯 أهداف الاتصال:</strong><br><br>
+        ✅ تأهيل الوالدين نفسياً لتنشئة ورعاية أطفالهم<br>
+        ✅ التعرف على احتياجات الطفل وتشجيع تعاملاته<br>
+        ✅ تصحيح المفاهيم الخاطئة للوالدين اتجاه أطفالهم<br>
+        ✅ الوقوف على الخلفية الأسرية لفهم السلوك غير السوي<br>
+        ✅ توجيه الوالدين نحو السلوكيات الإيجابية<br>
+        ✅ التنبؤ بإنجازات وكفاءة الأطفال الممهِّدة للدراسة الأكاديمية
+      </div>
+    </div>
+  </div>
+
+  <div class="room-card green">
+    <div class="room-header">
+      <span class="room-emoji">👥</span>
+      <div>
+        <div class="room-title">دور المربية والمعلمة في الاجتماعات</div>
+        <div class="room-subtitle">مهارات يجب أن يتقنها كل مربٍّ</div>
+      </div>
+    </div>
+    <div class="content-block">
+      <h3>👩‍🏫 ما يتوقعه "بلير Plair" من المعلم الحديث</h3>
+      <p>المعلم الذي يعايش العصر يكون أخصائياً في فهم سلوك أطفاله، وموجهاً تربوياً ومهنياً، من خلال معرفته بكيفية نموهم ومظاهر نموهم المختلفة في مراحل العمر، وكيف يتعلمون، وكيف يُنمَّى مهاراتهم بما يتفق ومستوى قدراتهم.</p>
+    </div>
+    <ol class="steps-list">
+      <li><span class="step-num">1</span>تكشف المربية للأمهات عن غرايات الاجتماع وتدير الحوار بشكل يسمح بتبادل الرأي</li>
+      <li><span class="step-num">2</span>توضح أهمية انتظام الطفل في الحضانة وانعكاسه على متابعته للخطة الموضوعة</li>
+      <li><span class="step-num">3</span>توضح أهمية اللعب في نمو الطفل وإشباع حاجاته</li>
+      <li><span class="step-num">4</span>تشجع الوالدين على التردد على الحضانة لزيارتها وإبداء ملاحظاتهم</li>
+      <li><span class="step-num">5</span>تقوم إدارة الحضانة بتحديد سجل خاص باجتماعات أولياء الأمور وتوثيق محاورها</li>
+    </ol>
+    <div class="tip-box">
+      💡 <strong>تنبيه مهم للطالبة:</strong> على الوالدين الالتزام بعدم التأخير في استلام الطفل من الحضانة في نهاية اليوم، حتى لا ينعكس ذلك على الطفل من قلق نفسي!
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SECTION 3: القاعة الدينية ==================== -->
+<div class="section" id="s3">
+  <div class="section-title">🕌 القاعة الدينية — المؤسسات الدينية</div>
+
+  <div class="room-card lavender">
+    <div class="room-header">
+      <span class="room-emoji">🕌</span>
+      <div>
+        <div class="room-title">المؤسسات الدينية في تنشئة الأطفال</div>
+        <div class="room-subtitle">المسجد والكنيسة والمعبد — أكثر من مكان عبادة</div>
+      </div>
+    </div>
+    <div class="mind-map">
+      <div class="mind-map-title">🗺️ وظائف المؤسسات الدينية</div>
+      <div class="mind-tags">
+        <span class="mind-tag t1">نشر الوعي المجتمعي</span>
+        <span class="mind-tag t2">التعليم والتوعية الشاملة</span>
+        <span class="mind-tag t3">تعليم المعايير الدينية</span>
+        <span class="mind-tag t4">التقريب بين الطبقات</span>
+        <span class="mind-tag t5">بناء السلوك القيمي</span>
+        <span class="mind-tag t6">ترسيخ الفضائل</span>
+      </div>
+    </div>
+    <div class="content-block">
+      <h3>⭐ لماذا المؤسسات الدينية مهمة؟</h3>
+      <p>المؤسسات الدينية في أي مجتمع لها قدسيتها ومكانتها. فهي مركز ليست مجرد مكان لأداء العبادات المختلفة فقط، بل هي أشمل من ذلك: مكان لنشر الوعي في المجتمع، للتعليم والتوعية الشاملة التي يستفيد منها جميع أفراد المجتمع على اختلاف مستوياتهم وأعمارهم وثقافاتهم وأجناسهم.</p>
+    </div>
+    <div class="highlight-box">
+      <strong>📿 دور العبادة تعمل على:</strong><br>
+      ✅ تعليم الفرد والجماعة التعاليم والمعايير الدينية<br>
+      ✅ تزويد الفرد بنمط سلوكي قيمي أخلاقي<br>
+      ✅ التقريب بين الطبقات الاجتماعية<br>
+      ✅ ترجمة التعاليم الدينية إلى سلوك عملي في الحياة اليومية
+    </div>
+  </div>
+
+  <div class="room-card pink">
+    <div class="room-header">
+      <span class="room-emoji">📖</span>
+      <div>
+        <div class="room-title">أساليب دور العبادة في تنشئة الأطفال</div>
+        <div class="room-subtitle">3 أساليب رئيسية فعّالة</div>
+      </div>
+    </div>
+
+    <div class="method-card">
+      <h4>🏠 الأسلوب الأول: تحديد مسؤولية الوالدين</h4>
+      <p>توضّح دور العبادة من خلال الندوات والدروس مسؤولية الآباء وواجباتهم اتجاه أبنائهم. فالآباء لا تنحصر مسؤوليتهم في توفير الطعام والملبس فقط، بل من حق الأبناء على آبائهم <strong>حسن تأديبهم وتربيتهم تربية دينية</strong> ليكونوا أبناء صالحين في المجتمع.</p>
+    </div>
+
+    <div class="method-card" style="border-color: var(--sun);">
+      <h4 style="color: #B8860B;">⚡ الأسلوب الثاني: الترهيب والترغيب</h4>
+      <p>النفس البشرية بطبعها تميل إلى الأعمال الطيبة وتطمع في الثواب، وتكره النتائج السيئة وتخاف من العقاب. بمثل هذا الأسلوب يُنشأ الطفل على محبة الله تعالى والحرص على طاعته، وتُرسَّخ في قلبه الخشية منه والرجاء فيه. ومشاهدة الأطفال لتمسك الكبار بالخصال الحسنة كالصدق والأمانة يُرغِّبهم في هذه الخصال.</p>
+    </div>
+
+    <div class="method-card" style="border-color: var(--green);">
+      <h4 style="color: #2E8B57;">🧠 الأسلوب الثالث: مخاطبة العقل بأمثلة ونماذج</h4>
+      <p>تقدم دور العبادة للأطفال القصص الدينية التي تحمل الكثير من الدروس: طاعة الله وحب الخير وغيرها من الرسائل التي تؤثر على شخصية الطفل وتصرفاته. بالإضافة إلى ما يشعر به الطفل أثناء وجوده في دور العبادة من خشوع المصلين والتضرع لله والدعاء، مما يُربّي فيه التقوى والبر.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SECTION 4: غرفة الإعلام ==================== -->
+<div class="section" id="s4">
+  <div class="section-title">📺 غرفة الإعلام — وسائل الإعلام</div>
+
+  <div class="room-card sky">
+    <div class="room-header">
+      <span class="room-emoji">📡</span>
+      <div>
+        <div class="room-title">وسائل الإعلام — المؤثر الأكبر</div>
+        <div class="room-subtitle">السلاح ذو الحدين في تربية الطفل</div>
+      </div>
+    </div>
+    <div class="mind-map">
+      <div class="mind-map-title">🗺️ أنواع وسائل الإعلام</div>
+      <div class="mind-tags">
+        <span class="mind-tag t6">📺 التلفزيون</span>
+        <span class="mind-tag t1">📻 الإذاعة</span>
+        <span class="mind-tag t3">🎭 المسرح</span>
+        <span class="mind-tag t2">📰 المطبوعات</span>
+        <span class="mind-tag t4">🏟️ النوادي والأندية</span>
+        <span class="mind-tag t5">📚 المكتبات العامة</span>
+      </div>
+    </div>
+    <div class="content-block">
+      <h3>💥 لماذا الإعلام هو المؤثر الأول؟</h3>
+      <p>وسائل الإعلام مؤسسات اجتماعية تربوية إعلامية تُعدّ من أهم وأبرز الوسائط التربوية في عصرنا الحاضر، وأكثرها تأثيراً على تربية وثقافة ووعي الإنسان. يمكن تصنيفها باعتبارها <strong>المؤثر الأول والأقوى على الطفل</strong> لأنه في بعض الحالات لا يعرف الشارع ولا يتفاعل مع المدرسة ولكن مادته المعرفية كلها مصدرها وسائل الإعلام!</p>
+    </div>
+    <div class="highlight-box">
+      <strong>🎯 أهداف وسائل الإعلام:</strong><br>
+      ✅ تربية الناس وتعليمهم وتوجيههم<br>
+      ✅ تثبيت القيم والمبادئ والاتجاهات العامة<br>
+      ✅ جمع الأخبار وتفسيرها والتعليق عليها<br>
+      ✅ إتاحة فرصة التفاعل الاجتماعي بين الأفراد<br>
+      ✅ ترفيه الناس وإقناعهم وتسليتهم<br>
+      ✅ الإرشاد والتوجيه وبيان المواقف والاتجاهات<br>
+      ✅ تنمية العلاقات الاجتماعية والتثقيف
+    </div>
+  </div>
+
+  <div class="room-card green">
+    <div class="room-header">
+      <span class="room-emoji">📺</span>
+      <div>
+        <div class="room-title">التلفزيون — جهاز الحاستين</div>
+        <div class="room-subtitle">السمع والبصر معاً</div>
+      </div>
+    </div>
+    <div class="content-block">
+      <h3>📡 لماذا التلفزيون الأقوى تأثيراً؟</h3>
+      <p>التلفزيون يجمع بين الكلمة المسموعة والصورة المرئية فهو يستغل حاستين (السمع والبصر). وكلما استخدمت الوسيلة أكثر من حاسة زاد تأثيرها. الصورة تُعزز الكلمة، والكلمة تُوضح الصورة، مما يُسهم في فهم الرسالة الموجهة للطفل.</p>
+    </div>
+
+    <div class="bell-container">
+      <button class="bell-btn" onclick="toggleBell('bell3')">
+        <span class="bell-icon">🔔</span>
+        الأسس التربوية للبرامج التلفزيونية الموجهة للأطفال!
+      </button>
+      <div class="bell-info" id="bell3">
+        <strong>📺 10 أسس تربوية يجب توافرها في البرامج:</strong><br><br>
+        1️⃣ مراعاة خصائص الأطفال في مجالات النمو المختلفة مع اختلاف المراحل العمرية<br>
+        2️⃣ الحرص على إمتاع الطفل وإسعاده وتعليمه وتثقيفه عبر اللعب والمرح والفكاهة<br>
+        3️⃣ أن يكون للطفل دور فعال وأن يشارك بنشاط وألا يقتصر دوره على المتلقي السلبي<br>
+        4️⃣ مساعدة الأطفال على استثارة حب الاستطلاع الفطري لديهم<br>
+        5️⃣ مراعاة الجوانب الشكلية والجمالية عند اختيار البرامج (ألوان جذابة، أصوات راقية)<br>
+        6️⃣ ألا تُساعد البرامج على تنمية العدوانية لدى الأطفال<br>
+        7️⃣ اختيار البرامج الميدانية التي تتعامل مع البيئة المحيطة<br>
+        8️⃣ الاهتمام بقضايا الأطفال في مختلف البيئات والطبقات الاجتماعية والاقتصادية<br>
+        9️⃣ مساعدة الأطفال على إعدادهم لعالم الغد والتعامل مع تكنولوجيا العصر<br>
+        🔟 المحافظة على هوية الأطفال القومية وانتمائهم الحضاري
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <strong>⚠️ خطر التلفزيون:</strong> إذا تُرك الأمر دون وعي وتوجيه من الأسرة، قد يُرسِّخ التلفزيون في ذهن الطفل قيم واتجاهات غير مرغوب فيها. "البطل" في ذهن طفل التلفزيون هو من يضرب ويُصيب الناس ويستخدم العنف ليحصل على ما يريد!
+    </div>
+  </div>
+
+  <div class="room-card yellow">
+    <div class="room-header">
+      <span class="room-emoji">🌊</span>
+      <div>
+        <div class="room-title">نوعا التأثير الإعلامي على الطفل</div>
+        <div class="room-subtitle">آني وتراكمي</div>
+      </div>
+    </div>
+    <div class="method-card">
+      <h4>⚡ التأثير الآني</h4>
+      <p>هو التأثير المباشر في نفس الطفل، ويتكوّن عندما تكون الرسالة جديدة كلياً عليه أو تحوي كماً كبيراً من الإثارة والتشويق.</p>
+    </div>
+    <div class="method-card" style="border-color: var(--green);">
+      <h4 style="color: #2E8B57;">🌊 التأثير التراكمي (الأخطر!)</h4>
+      <p>هو الأوسع والأعمق وذو الأثر البعيد في نفس الطفل. يحدث حين يتعرض الطفل لرسائل متقاربة في أزمنة مختلفة وبشكل متدرج ومن خلال أكثر من صورة وطريقة. مما يُرسِّخ الأفكار والسلوكيات في نفسه تماماً، مع كثرة إثارة الرسالة وتناولها بين الأطفال أنفسهم.</p>
+    </div>
+  </div>
+
+  <div class="room-card peach">
+    <div class="room-header">
+      <span class="room-emoji">🎭</span>
+      <div>
+        <div class="room-title">وسائل التنشئة في الوسائط الإعلامية</div>
+        <div class="room-subtitle">أساليب الموجِّهين وأساليب الأطفال</div>
+      </div>
+    </div>
+    <div class="highlight-box">
+      <strong>🎬 وسائل موجِّهي ووَاضِعي المضمون:</strong><br>
+      أ. <strong>التكرار:</strong> تعتمد وسائل الإعلام على تكرار مفاهيم أو أحداث معينة مما يُعرِّف الأطفال بمجتمعهم والقيم والتقاليد السائدة.<br>
+      ب. <strong>الجاذبية:</strong> أساليب الجذب من القوة بحيث تشد الأطفال حتى وهم يريدون النوم.<br>
+      ج. <strong>الدعوة للاشتراك:</strong> دعوة الأطفال للمشاركة الفعلية بالكتابة أو الرسم أو التحدث.<br>
+      د. <strong>النموذج:</strong> تقديم شخصيات ذات مكانة اجتماعية أو أبطال تاريخيين يمثلون قيماً معينة.<br><br>
+      <strong>🧒 وسائل مستقبلي المضمون (الأطفال):</strong><br>
+      أ. <strong>الامتصاص:</strong> استيعاب ما يُعرض، وللتكرار أهمية كبيرة في الاستيعاب.<br>
+      ب. <strong>التقليد:</strong> الأطفال يميلون بطبعهم للتقليد، ويتوقف ذلك على سمات شخصية الطفل وحاجاته.
+    </div>
+  </div>
+
+  <div class="room-card pink">
+    <div class="room-header">
+      <span class="room-emoji">📻</span>
+      <div>
+        <div class="room-title">وسائل الإعلام الأخرى</div>
+        <div class="room-subtitle">كل وسيلة لها طابعها الخاص</div>
+      </div>
+    </div>
+    <div class="media-card">
+      <h4>📻 الإذاعة</h4>
+      <p>تراجع دور الإذاعة في عصرنا الحالي إلا في بعض القرى البعيدة عن الكهرباء. لكن تميّزها أنها <strong>تُنمّي خيال الطفل</strong> لأنها تسمح له بتخيّل المشاهد والشخصيات التي يسمعها، عكس التلفزيون الذي يصور الأحداث ولا يدع مجالاً للتخيل.</p>
+    </div>
+    <div class="media-card">
+      <h4>🎭 المسرح</h4>
+      <p>يمثل المسرح مكاناً مختلفاً للطفل حيث يرى الأشخاص أمامه يتحركون ويمثلون على مقربة منه. الطفل يشعر بالخصوصية مع وجود كرسيه الخاص ويشارك مع جمع كبير من المشاهدين. في مسرح العرائس مثلاً يكون معظم الجمهور من الأطفال فيتشاركون الضحك مما يجعلهم <strong>أكثر بهجة وسعادة.</strong></p>
+    </div>
+    <div class="media-card">
+      <h4>📰 المطبوعات (الكتب والمجلات والصحف)</h4>
+      <p>الكلمة المطبوعة تؤدي أدواراً هامة في التنشئة الاجتماعية للأطفال. تُزيد من خبرات الطفل وتُطلعه على نماذج مختلفة من السلوكيات. تُلبّي الحاجة إلى المعرفة والفهم والاستطلاع. تنمية الميول والمهارات والعادات القرائية عند الأطفال مطلب هام وثقافي تربوي في عصرنا.</p>
+    </div>
+    <div class="media-card">
+      <h4>🏟️ النوادي والأندية</h4>
+      <p>مؤسسات اجتماعية تربوية يلتقي فيها من يجمعهم هدف أو مصلحة مشتركة. أهميتها: تُتيح ممارسة الرياضات المفضلة، تكوين العلاقات الاجتماعية، ملء أوقات الفراغ بما يعود بالنفع. تُسهم في تنمية الشخصية وتحديد الاتجاهات وتكوين الثقافة لا سيما في فترة الشباب.</p>
+    </div>
+    <div class="media-card">
+      <h4>📚 المكتبات العامة</h4>
+      <p>أماكن خاصة توفر الكتب والمراجع والمواد التعليمية والتثقيفية اللازمة لأفراد المجتمع. تُيسّر الاطلاع والقراءة، وتُمكّن الباحثين من العودة للمصادر العلمية والأدبية. تُنظّم المسابقات الثقافية، والدورات التدريبية، والمحاضرات والندوات المتنوعة، ومعارض الكتاب.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SECTION 5: وسائل التواصل ==================== -->
+<div class="section" id="s5">
+  <div class="section-title">📞 حديقة التواصل — وسائل الاتصال</div>
+
+  <div class="room-card peach">
+    <div class="room-header">
+      <span class="room-emoji">🤝</span>
+      <div>
+        <div class="room-title">الطرق الفردية في التواصل مع الأسر</div>
+        <div class="room-subtitle">Individual Methods of Communicating with Families</div>
+      </div>
+    </div>
+    <div class="mind-map">
+      <div class="mind-map-title">🗺️ الطرق الفردية</div>
+      <div class="mind-tags">
+        <span class="mind-tag t1">المقابلة الشخصية</span>
+        <span class="mind-tag t2">الزيارات المنزلية</span>
+        <span class="mind-tag t3">البلاغات المكتوبة</span>
+      </div>
+    </div>
+
+    <div class="method-card">
+      <h4>🗣️ المقابلة الشخصية (الأنجح!)</h4>
+      <p>هي من أنجح السبل في هذا المجال. من خلالها تستطيع المربية أن تُقيم مع وليّ الأمر حواراً تتعرف من خلاله على أساليبه التربوية في معاملة طفله. تتميّز بأنها تُبرز <strong>الدوافع الدفينة لتصرفات الوالدين وانفعالاتهم</strong> التي يصعب التعرف عليها بوسائل الاتصال الأخرى.</p>
+    </div>
+
+    <div class="method-card" style="border-color: var(--green);">
+      <h4 style="color: #2E8B57;">🏠 الزيارات المنزلية (Home Visit)</h4>
+      <p>تحدد المربية وقتاً مع الوالدين لزيارة الطفل في منزله. هذا يُعطي الأسرة إحساساً بمدى اهتمام ورعاية المربية بطفلهما. كما أنها تُفيد المربية في التعرف على <strong>البيئة الأسرية للطفل</strong> وطبيعة التفاعلات الاجتماعية بينهم. وتُمكّن الوالدين من ملاحظة تفاعل المربية مع طفلهما وحل المشكلات التي تواجههما معه.</p>
+    </div>
+
+    <div class="method-card" style="border-color: var(--sky);">
+      <h4 style="color: #1E6B8B;">📝 البلاغات المكتوبة</h4>
+      <p>تكون في صورة رسائل إخبارية أو أي مادة مكتوبة تحمل معلومات يمكن توزيعها على كل الأسر. يجب عند استخدام هذه الوسيلة التأكد من <strong>قدرة أولياء الأمور على القراءة</strong> وأن تتناسب مع مستوياتهم الثقافية.</p>
+    </div>
+  </div>
+
+  <div class="room-card green">
+    <div class="room-header">
+      <span class="room-emoji">👥</span>
+      <div>
+        <div class="room-title">الطرق الجماعية في التواصل مع الأسر</div>
+        <div class="room-subtitle">Group Methods of Communicating with Families</div>
+      </div>
+    </div>
+
+    <div class="method-card">
+      <h4>🎙️ اللقاءات الجماعية</h4>
+      <p>تُنظّم المربية مع أولياء أمور أطفالها لقاءً جماعياً لعقد المناقشات الازدواجية بينهم. يمكن للمربية مراعاة ظروف أولياء الأمور وانشغالاتهم بأعمالهم، وتجميع أولياء الأمور المعرّضين لمشكلات متشابهة مع أطفالهم ومناقشة حلولها معهم.</p>
+    </div>
+
+    <div class="method-card" style="border-color: var(--lavender);">
+      <h4 style="color: #6B46C1;">🎓 ندوات الوالدين</h4>
+      <p>تهدف ندوات أولياء الأمور إلى بناء علاقة وثيقة معهم وكسب ثقتهم والتعاون معهم لتحقيق أهداف الروضة التربوية. على المديرة إعداد جدول مناقشات مفتوحة واختيار موضوعات مشتركة مع أولياء الأمور مثل: الطفل المدلّل، الطفل المحروم، وغيرها.</p>
+    </div>
+
+    <div class="bell-container">
+      <button class="bell-btn" onclick="toggleBell('bell4')">
+        <span class="bell-icon">🔔</span>
+        الخصائص التربوية العامة لوسائط التربية غير المدرسية!
+      </button>
+      <div class="bell-info" id="bell4">
+        <strong>📊 الخصائص التربوية لهذه الوسائط:</strong><br><br>
+        ✅ أداة هامة من أدوات الضبط الاجتماعي والتماسك القومي<br>
+        ✅ تُسهم في تشكيل معايير الجماعة واتجاهاتها وقيمها ومهاراتها<br>
+        ✅ مصدر لمعرفة الحقوق والواجبات الخاصة بالمواطنين<br>
+        ✅ وسيلة لنقل الثقافة والمحافظة عليها ونشرها وتطويرها<br>
+        ✅ مصدر لغرس القيم الجديدة والتبشير بالفكر الجديد<br>
+        ✅ مصدر لممارسة أدوار اجتماعية كعضوية الأسرة والجماعة الدينية والأندية
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SECTION 6: تحدي الأسئلة ==================== -->
+<div class="section" id="s6">
+  <div class="quiz-intro">
+    <h2>🎯 تحدي الـ 60 سؤال!</h2>
+    <p>الفصل الرابع — هل أنتِ مستعدة؟ 💪</p>
+    <div style="margin-top:15px; background:rgba(255,255,255,0.2); border-radius:12px; padding:12px;">
+      <div style="display:flex; justify-content:space-around; gap:10px; flex-wrap:wrap;">
+        <div>✅ 25 صح/خطأ</div>
+        <div>📝 25 اختياري</div>
+        <div>💡 10 مقالية</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz-tabs">
+    <button class="quiz-tab active" onclick="showQuizPanel('tf', this)">✅ صح/خطأ<br><small>25 سؤال</small></button>
+    <button class="quiz-tab" onclick="showQuizPanel('mcq', this)">📝 اختياري<br><small>25 سؤال</small></button>
+    <button class="quiz-tab" onclick="showQuizPanel('essay', this)">💡 مقالية<br><small>10 أسئلة</small></button>
+  </div>
+
+  <!-- TRUE/FALSE -->
+  <div class="quiz-panel active" id="tf">
+
+    <div id="tf-questions"></div>
+
+  </div>
+
+  <!-- MCQ -->
+  <div class="quiz-panel" id="mcq">
+    <div id="mcq-questions"></div>
+  </div>
+
+  <!-- ESSAY -->
+  <div class="quiz-panel" id="essay">
+    <h3 style="text-align:center; color:#FF8C69; margin-bottom:20px; font-size:18px;">💡 الأسئلة المقالية — فكّري قبل أن تقلبي! 🔄</h3>
+
+    <div id="essay-cards"></div>
+  </div>
+
+</div>
+
+<script>
+// ===== NAV =====
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ===== BELL =====
+function toggleBell(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('show');
+  if (el.classList.contains('show')) spawnStars();
+}
+
+// ===== SCIENTIST =====
+function toggleScientist(id) {
+  document.querySelectorAll('.scientist-window').forEach(w => { if (w.id !== id) w.classList.remove('show'); });
+  document.getElementById(id).classList.toggle('show');
+}
+
+// ===== QUIZ TABS =====
+function showQuizPanel(id, btn) {
+  document.querySelectorAll('.quiz-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.quiz-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ===== STARS =====
+function spawnStars(x, y) {
+  const container = document.getElementById('starsContainer');
+  const emojis = ['⭐','🌟','✨','💫','🎉','🎊','🌸','💖'];
+  const cx = x || Math.random() * window.innerWidth;
+  const cy = y || Math.random() * window.innerHeight;
+  for (let i = 0; i < 8; i++) {
+    const star = document.createElement('div');
+    star.className = 'star-particle';
+    star.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    star.style.left = (cx + (Math.random()-0.5)*200) + 'px';
+    star.style.top = cy + 'px';
+    star.style.animationDelay = (Math.random()*0.5) + 's';
+    container.appendChild(star);
+    setTimeout(() => star.remove(), 2000);
+  }
+}
+
+// ===== TF QUESTIONS DATA =====
+const tfData = [
+  {q: "تُعد مرحلة الطفولة المبكرة أهم المراحل العمرية لتأثيرها على تكوين شخصية الإنسان.", correct: true, exp: "صحيح ✅ — الطفولة المبكرة هي أساس كل المراحل الأخرى وتؤثر على تكوين الشخصية."},
+  {q: "الفلسفة الأولى في رعاية الطفل تعتبر الطفولة المبكرة مرحلة قائمة بذاتها لها احتياجاتها الخاصة.", correct: true, exp: "صحيح ✅ — الفلسفة الأولى ترى أن الطفل يتفاعل مع العالم بقوة داخلية ودوافع ذاتية."},
+  {q: "الفلسفة الثانية ترفض التدخل التربوي المبكر وتُفضّل انتظار نضج الطفل.", correct: false, exp: "خطأ ❌ — الفلسفة الثانية تُؤكد ضرورة 'التدخل التربوي المبكر' لعدم إهدار سنوات النمو العقلي."},
+  {q: "مرحلة 0-8 سنوات هي مرحلة متصلة لا يجب أن يُحدث فيها انفصال.", correct: true, exp: "صحيح ✅ — الانفصال بين هذه المراحل يُحدث 'صدمة تربوية' تضر بالطفل."},
+  {q: "دار الحضانة مؤسسة تعليمية فقط ولا علاقة لها بتوجيه الأسرة.", correct: false, exp: "خطأ ❌ — دار الحضانة مركز إشعاع للأسرة، تُوجّهها وتُوعّيها بأساليب رعاية الطفل الصحيحة."},
+  {q: "أثبتت دراسة أحمد عبد اللطيف أن التكامل بين الأسرة والحضانة يُنمّي التفكير الابتكاري للطفل.", correct: true, exp: "صحيح ✅ — هذا ما توصلت إليه دراسة أحمد عبد اللطيف بالتحديد."},
+  {q: "الشراكة بين المدرسة والأسرة هي اتفاقية تصب في مصلحة المعلم أولاً.", correct: false, exp: "خطأ ❌ — الشراكة اتفاقية تصب في مصلحة الطالب بشكل مباشر."},
+  {q: "من حقوق الأسرة الموافقة قبل وضع الطفل في برامج التربية الخاصة.", correct: true, exp: "صحيح ✅ — الموافقة المسبقة للأسرة حق أساسي لا يمكن تجاوزه."},
+  {q: "الاتصال بين الأسرة والروضة عملية أحادية الاتجاه من المعلمة للأسرة فقط.", correct: false, exp: "خطأ ❌ — الاتصال عملية أخذ وعطاء، تبادلية بين الطرفين."},
+  {q: "المقابلة الشخصية تعتبر من أنجح وسائل التواصل مع الأسر.", correct: true, exp: "صحيح ✅ — تُبرز الدوافع الدفينة لتصرفات الوالدين التي يصعب معرفتها بغيرها."},
+  {q: "الزيارة المنزلية تُفيد المربية في التعرف على البيئة الأسرية للطفل.", correct: true, exp: "صحيح ✅ — من خلالها تفهم المربية طبيعة التفاعلات داخل الأسرة."},
+  {q: "التلفزيون أضعف وسائل الإعلام تأثيراً لأنه يُلغي خيال الطفل.", correct: false, exp: "خطأ ❌ — التلفزيون من أقوى الوسائل تأثيراً لاستخدامه حاستي السمع والبصر معاً."},
+  {q: "الإذاعة تُنمّي خيال الطفل لأنها تتيح له تخيّل المشاهد.", correct: true, exp: "صحيح ✅ — عكس التلفزيون الذي يُصوّر الأحداث ولا يدع مجالاً للتخيل."},
+  {q: "يُشترط في البرامج التلفزيونية الموجهة للأطفال أن تتناسب مع المراحل العمرية.", correct: true, exp: "صحيح ✅ — لكل مرحلة عمرية خصائصها ويجب مراعاتها عند اختيار البرامج."},
+  {q: "النوادي والأندية ليس لها دور في تنمية شخصية الإنسان.", correct: false, exp: "خطأ ❌ — النوادي تُسهم في تشكيل معالم الشخصية وتحديد الاتجاهات وتكوين الثقافة."},
+  {q: "التأثير التراكمي لوسائل الإعلام أوسع وأعمق من التأثير الآني.", correct: true, exp: "صحيح ✅ — التأثير التراكمي ذو أثر بعيد يُرسِّخ الأفكار والسلوكيات في نفس الطفل."},
+  {q: "المؤسسات الدينية لا تتجاوز دورها إلى ما هو أبعد من أداء العبادات.", correct: false, exp: "خطأ ❌ — المؤسسات الدينية مراكز لنشر الوعي والتعليم والتوعية الشاملة لجميع أفراد المجتمع."},
+  {q: "أسلوب الترهيب والترغيب في دور العبادة يُنشئ الطفل على حب الفضائل.", correct: true, exp: "صحيح ✅ — هذا الأسلوب يرسّخ الخشية من الله وحب الخير في نفس الطفل."},
+  {q: "الشراكة تتحقق من خلال عملية الاتصال بين الأسرة والمدرسة.", correct: true, exp: "صحيح ✅ — الاتصال هو الأداة الأساسية لتحقيق الشراكة الفعّالة."},
+  {q: "تزويد الوالدين بنسخة من البرامج التعليمية يكفي لتحقيق التكامل.", correct: false, exp: "خطأ ❌ — كما أوضح محمد الشريحى، يجب أن يكون للوالدين دور إيجابي فعلي في تنفيذ البرامج."},
+  {q: "الطفل الذي يُعاني من مشكلة في جانب من جوانب النمو يمكن اكتشافه من خلال التقويم النمائي المستمر.", correct: true, exp: "صحيح ✅ — وهذا دور أساسي للحضانة والروضة في التدخل المبكر."},
+  {q: "البلاغات المكتوبة تُستخدم دون مراعاة مستوى ثقافة أولياء الأمور.", correct: false, exp: "خطأ ❌ — يجب مراعاة قدرة أولياء الأمور على القراءة ومستوياتهم الثقافية."},
+  {q: "المكتبات العامة مصدر لمعرفة الحقوق والواجبات وترسيخ القيم.", correct: true, exp: "صحيح ✅ — المكتبات وسيلة لنقل الثقافة والمحافظة عليها وتطويرها."},
+  {q: "مرحلة الطفولة المبكرة تتسم بأبطأ معدلات النمو العقلي.", correct: false, exp: "خطأ ❌ — تتسم بأسرع معدلات النمو العقلي لذلك التدخل المبكر ضرورة."},
+  {q: "من مسؤوليات الأسرة قبل اجتماع الخطة العلاجية: تحديد المهارات التي ترغب أن يتعلمها طفلها.", correct: true, exp: "صحيح ✅ — هذا التحضير المسبق يُتيح للاجتماع أن يكون أكثر إنتاجية وفائدة."},
+];
+
+// ===== MCQ DATA =====
+const mcqData = [
+  {q: "وفقاً لمحمد الشريحى، ماذا يجب أن يكون للوالدين في برامج ذويهم من الأطفال؟", opts: ["دور سلبي - مجرد استقبال المعلومات","دور إيجابي في تنفيذ البرامج","دور مقتصر على التوقيع على التقارير","لا دور لهم في البرامج"], correct: 1, exp: "الدور الإيجابي الفعلي في تنفيذ البرامج هو ما أكد عليه محمد الشريحى."},
+  {q: "ما الذي تُبرزه المقابلة الشخصية مع وليّ الأمر عن غيرها من وسائل التواصل؟", opts: ["الأرقام والإحصاءات","الدوافع الدفينة لتصرفات الوالدين وانفعالاتهم","السجلات الطبية للطفل","مستوى الطفل الأكاديمي"], correct: 1, exp: "المقابلة الشخصية تكشف الدوافع الدفينة التي يصعب التعرف عليها بوسائل أخرى."},
+  {q: "ما نوع التأثير الإعلامي الذي يحدث عندما تكون الرسالة جديدة كلياً وتحوي كماً كبيراً من الإثارة؟", opts: ["التأثير التراكمي","التأثير البعيد","التأثير الآني","التأثير الانتقائي"], correct: 2, exp: "التأثير الآني هو المباشر الذي يحدث فور تلقي الرسالة الجديدة."},
+  {q: "ما أبرز ما تتميز به الإذاعة عن التلفزيون في التأثير على الطفل؟", opts: ["استخدام الصورة والصوت معاً","تنمية الخيال لدى الطفل","توفير محتوى أكثر تنوعاً","سهولة الوصول إليها"], correct: 1, exp: "الإذاعة تسمح للطفل بتخيّل المشاهد عكس التلفزيون."},
+  {q: "أثبتت دراسة بانايوتا ومانتزيكوبولوس وآخرون أن تدخل الآباء مع أبنائهم يُعد من أفضل...", opts: ["أساليب العقاب التربوي","المتغيرات البنّاءة لإنجازات الأطفال الأكاديمية","طرق تشخيص اضطرابات التعلم","وسائل الاتصال بين المدرسة والأسرة"], correct: 1, exp: "تدخل الآباء يُعد من أفضل المتغيرات المتنبئة بالكفاءة الأكاديمية للطفل."},
+  {q: "الشراكة بين المدرسة والأسرة تُعرَّف بأنها:", opts: ["اتفاقية مالية لدفع رسوم التعليم","اتفاقية لتنفيذ الخطة التعليمية واتخاذ القرارات لمصلحة الطالب","عقد عمل بين المعلم والمدرسة","التزام الأسرة بحضور الاجتماعات فقط"], correct: 1, exp: "الشراكة اتفاقية تجمع المدرسة والأسرة لمصلحة الطالب."},
+  {q: "أيّ وسيلة من وسائل الإعلام يُعدّ 'المؤثر الأول والأقوى' على الطفل؟", opts: ["المطبوعات","الإذاعة","التلفزيون","المسرح"], correct: 2, exp: "التلفزيون يستغل حاستي السمع والبصر ويمكن اعتباره المؤثر الأول على الطفل."},
+  {q: "ما الهدف المنشود من عملية التربية كما ورد في الفصل الرابع؟", opts: ["إعداد المتعلم للحصول على وظيفة","إعداد الفرد ليحيا حياة كاملة ويعيش سعيداً محباً لوطنه","تحفيظ الطفل أكبر كم من المعلومات","إعداد الطفل للمنافسة الدولية"], correct: 1, exp: "الهدف هو إعداد فرد متكامل يعيش بسعادة وانتماء وقيم سامية."},
+  {q: "ما الذي يُحدث 'الصدمة التربوية' عند الطفل؟", opts: ["الانتقال من مدرسة لأخرى","الانفصال بين مراحل التعليم من 0-8 سنوات","التعلم باللعب","حضور الطفل لحضانة بعيدة عن المنزل"], correct: 1, exp: "الانفصال بين المراحل يُحدث الصدمة التربوية ويجعل الطفل لا يربط التعلم الجديد بالقديم."},
+  {q: "ما الأسلوب الذي تستخدمه دور العبادة لتقديم القصص الدينية للأطفال؟", opts: ["الترهيب والترغيب","مخاطبة العقل بأمثلة ونماذج","تحديد مسؤولية الوالدين","اللقاءات الجماعية"], correct: 1, exp: "مخاطبة العقل بأمثلة ونماذج هو أسلوب القصص الدينية."},
+  {q: "عند وضع الطفل في برامج التربية الخاصة، ماذا يجب أن تمنح الأسرة أولاً؟", opts: ["الرسوم الدراسية المطلوبة","موافقتها المسبقة","التقارير الطبية","سجل الميلاد"], correct: 1, exp: "موافقة الأسرة المسبقة حق أساسي قبل إلحاق الطفل بأي برنامج."},
+  {q: "أي من العلماء نادى بـ'مد جسور التعاون مع أولياء الأمور وإشراكهم في تخطيط الأنشطة'؟", opts: ["أحمد عبد اللطيف","محمد الشريحى","هدى النايف","بانايوتا"], correct: 2, exp: "هدى النايف هي من نادت بمد جسور التعاون وإشراك أولياء الأمور فعلياً."},
+  {q: "ما الأساس التربوي الأول الواجب مراعاته في البرامج التلفزيونية الموجهة للأطفال؟", opts: ["الجاذبية البصرية","مراعاة خصائص الأطفال في مجالات النمو المختلفة","تقديم برامج بلغات متعددة","استخدام الشخصيات الكرتونية"], correct: 1, exp: "مراعاة خصائص النمو في كل مرحلة عمرية هو الأساس الأول."},
+  {q: "ما الخاصية التي تجعل الأندية ذات أهمية متزايدة في التنشئة الاجتماعية؟", opts: ["قِصَر المسافة من المنزل","عجز الأسرة عن توفير الفرص الكافية للنشاطات المختلفة","انخفاض تكاليف الاشتراك","توفير الغذاء للأعضاء"], correct: 1, exp: "مع عجز الأسرة عن توفير الفرص، تزداد أهمية الأندية في التنشئة."},
+  {q: "وفقاً للفصل، ما الفرق بين وسيلتَي الاتصال الجماعية: اللقاءات الجماعية وندوات الوالدين؟", opts: ["لا فرق بينهما","اللقاءات للمناقشات، والندوات لبناء علاقة وثيقة وكسب الثقة","اللقاءات رسمية والندوات غير رسمية","الندوات للمشاكل العلاجية واللقاءات للمشاكل الأكاديمية"], correct: 1, exp: "اللقاءات للمناقشات المتبادلة، بينما الندوات تهدف لبناء الثقة والتعاون لتحقيق أهداف الروضة."},
+  {q: "ما معنى 'التأثير التراكمي' لوسائل الإعلام؟", opts: ["التأثير السريع والمباشر","التأثير الذي يحدث بسبب الرسائل المتقاربة المتكررة عبر الزمن","التأثير الذي يقتصر على القراءة","التأثير المتعلق بالإعلانات التجارية"], correct: 1, exp: "التراكمي هو التأثير العميق الذي يتكون من رسائل متعددة ومتكررة على مدى الزمن."},
+  {q: "ما الذي يجب التحقق منه عند استخدام البلاغات المكتوبة مع الأسر؟", opts: ["أن تكون مطبوعة بألوان جميلة","قدرة أولياء الأمور على القراءة ومستوياتهم الثقافية","أن تُرسَل في بداية الفصل الدراسي","أن تتضمن توقيع مدير المدرسة"], correct: 1, exp: "المراعاة اللغوية والثقافية شرط أساسي لضمان فهم الرسالة."},
+  {q: "ما الأسلوب الأنجع الذي ترى مربية الحضانة أنه 'الأنجح' في التواصل مع الأسر؟", opts: ["الزيارات المنزلية","المقابلة الشخصية","البلاغات المكتوبة","اللقاءات الجماعية"], correct: 1, exp: "المقابلة الشخصية هي الأنجح لكونها تكشف ما لا تكشفه الوسائل الأخرى."},
+  {q: "ما نوع الرياضة التي يُفضّلها الأطفال ذوو اضطراب فرط الحركة؟ (وهو سياق متعلق بالفصل الخامس لكن اختبر معلوماتك)", opts: ["الرياضة الجماعية كالكرة","الرياضة الفردية كالسباحة والتنس وفنون الدفاع","الرياضات المائية الجماعية","لا يُفضّلون الرياضة أصلاً"], correct: 1, exp: "الرياضات الفردية أفضل لأنها تعمل على شحذ التركيز الذهني والاستمرار في التعليمات."},
+  {q: "ما معنى مصطلح 'النموذج' في وسائل موجِّهي الإعلام؟", opts: ["قالب تصميمي مرئي","شخصيات ذات مكانة تمثّل قيماً يريد الموجِّه غرسها","جدول زمني للبرامج","نسخة تجريبية من البرنامج"], correct: 1, exp: "النموذج شخصية توجّه سلوك الطفل وتدعوه للاحتذاء بها أو الابتعاد عن سلوك ما."},
+  {q: "ما العلاقة بين الإعلام المكتوب وتنمية القراءة لدى الأطفال؟", opts: ["لا علاقة بينهما","المواد المطبوعة المناسبة للسن تُنمّي الميول والمهارات القرائية","القراءة مسؤولية المدرسة وحدها","الإعلام المكتوب يُثبّط رغبة الأطفال في القراءة"], correct: 1, exp: "المواد المطبوعة المناسبة تُحفّز الطفل وتُنمّي فضوله وميوله القرائية."},
+  {q: "ما الذي تُعرّفه وسائل الإعلام على أنه: 'أساليب الجذب من القوة بحيث تشد الأطفال حتى وهم يريدون النوم'؟", opts: ["التكرار","الجاذبية","الدعوة للاشتراك","النموذج"], correct: 1, exp: "الجاذبية هي الأسلوب الذي يجعل الأطفال منجذبين لوسائل الإعلام رغم الإرهاق."},
+  {q: "من أيّ الجهات يُمكن الحصول على دعم إضافي لتربية طفل ذي احتياجات خاصة وفق الفصل؟", opts: ["الأسرة فقط","العائلة أو الأصدقاء أو المجتمع أو مقدمي الرعاية","الدولة وحدها","المدرسة حصراً"], correct: 1, exp: "الدعم يأتي من شبكة متكاملة: عائلة، أصدقاء، مجتمع، ومقدمو رعاية مدفوعو الأجر."},
+  {q: "ما الدور الذي تلعبه الحضانة عند اكتشاف طفل يتسم بنمو سريع أو بطيء؟", opts: ["إحالته للمدرسة مباشرة","التدخل المبكر وتوعية الأسرة لحل المشكلة قبل تفاقمها","عزله عن بقية الأطفال","إبلاغ الجهات الحكومية فقط"], correct: 1, exp: "التدخل المبكر هو الدور المحوري للحضانة في مثل هذه الحالات."},
+  {q: "ما الذي يهدف إليه أسلوب 'الدعوة للاشتراك' في وسائل الإعلام؟", opts: ["تسويق المنتجات للأطفال","إشراك الأطفال فعلياً بالكتابة أو الرسم أو التحدث لإبداء الرأي","بث دعايات للعب الأطفال","جمع بيانات الأطفال"], correct: 1, exp: "الدعوة للاشتراك وسيلة لتحويل الطفل من متلقٍّ سلبي إلى مشارك فعّال."},
+];
+
+// ===== ESSAY DATA =====
+const essayData = [
+  {q: "ما المقصود بـ'الصدمة التربوية'؟ وكيف تؤثر على الطفل؟", a: "الصدمة التربوية تحدث عندما يُوجَد انفصال بين مراحل التعليم (0-8 سنوات). يتعامل الطفل مع الخبرات الجديدة كأنها لا صلة لها بما سبق أن تعلمه، فلا يربط التعليم الجديد بالقديم. هذا يُهدر قدرات الطفل والثروات القومية المستثمرة في تعليمه إذ يُعاد تعليم نفس الشيء من البداية دون انتقال أثر التدريب."},
+  {q: "ما الفرق بين التأثير الآني والتأثير التراكمي لوسائل الإعلام على الطفل؟", a: "التأثير الآني: مباشر وفوري، يحدث حين تكون الرسالة جديدة كلياً أو تحوي إثارة شديدة. التأثير التراكمي: هو الأخطر والأعمق، يحدث من خلال تكرار رسائل متشابهة عبر الزمن وبأكثر من صورة وطريقة، مما يُرسِّخ الأفكار والسلوكيات في نفس الطفل تراكمياً حتى تُصبح جزءاً من هويته."},
+  {q: "ما مكوّنات عملية الاتصال بين الأسرة والحضانة؟ اشرحيها.", a: "أ. المُرسِل: مربية الحضانة أو معلمة الروضة التي لديها أهداف تسعى لتحقيقها. ب. الرسالة: الموضوع أو المحتوى المُقدَّم (شفوي/مكتوب/مرسوم). ج. المستقبل: الجمهور المستهدف وهو الأسرة وأولياء الأمور. د. الأثر: ما تُحدثه الرسالة في الجمهور. هـ. رد الفعل: هل استجاب الجمهور؟ هل تحقق الهدف؟"},
+  {q: "ما أساليب دور العبادة في تنشئة الأطفال؟ اشرحيها بإيجاز.", a: "1. تحديد مسؤولية الوالدين: توضيح أن الآباء مسؤولون عن التأديب الديني وليس فقط الإعالة المادية. 2. الترهيب والترغيب: تنشئة الطفل على حب الله وخشيته والحرص على الفضائل، مع مشاهدة نماذج راسخة في محبة الخير. 3. مخاطبة العقل بأمثلة ونماذج: القصص الدينية التي تحمل دروساً قيمية تؤثر على شخصية الطفل وتصرفاته."},
+  {q: "ما الأسس التربوية والنفسية الواجب مراعاتها في البرامج التلفزيونية الموجهة للأطفال؟ (اذكري 5 أسس على الأقل)", a: "1. مراعاة خصائص النمو في مراحل العمر المختلفة. 2. إمتاع الطفل وإسعاده عبر اللعب والمرح. 3. إتاحة دور فعال للطفل وعدم الاقتصار على دور المتلقي السلبي. 4. استثارة حب الاستطلاع الفطري. 5. مراعاة الجوانب الشكلية والجمالية. 6. عدم تنمية العدوانية. 7. اختيار البرامج الميدانية المرتبطة بالبيئة. 8. الاهتمام بقضايا جميع فئات الأطفال. 9. إعداد الطفل لتكنولوجيا العصر. 10. المحافظة على الهوية القومية والحضارية."},
+  {q: "ما حقوق الأسرة في إطار الشراكة مع مؤسسات التربية الخاصة؟ (اذكري 5 حقوق على الأقل)", a: "1. الموافقة المسبقة قبل وضع الطفل في برامج التربية الخاصة. 2. عرض السجلات والتقارير الخاصة بالطفل. 3. الإشعار بكل ما يخص الطالب (تشخيص، تقييم، خطة فردية). 4. المشاركة في اتخاذ القرار. 5. العلم بحقوقها وآلية تقديم الشكوى. 6. تلقّي التدريبات اللازمة للتعامل مع الطفل. 7. التواصل الجيد والاحترام والسرية. 8. الاشتراك في التخطيط للبرنامج العلاجي."},
+  {q: "ما الأهداف التي يسعى الاتصال بين الأسرة والحضانة لتحقيقها؟", a: "1. التأهيل النفسي للوالدين لتنشئة أطفالهم. 2. تعريفهم بكيفية التعامل مع أطفالهم وفهم احتياجاتهم. 3. تصحيح المفاهيم الخاطئة اتجاه الأطفال أو الحضانة. 4. الوقوف على الخلفية الأسرية لفهم السلوك غير السوي. 5. توجيه الوالدين للسلوكيات السوية والمرغوبة. 6. التنبؤ بالإنجازات والكفاءة الممهِّدة للدراسة الأكاديمية. 7. نمو السلوك التكيفي للطفل."},
+  {q: "ما مسؤوليات الأسرة عند الاشتراك في تنفيذ الخطة العلاجية؟", a: "قبل الاجتماع: تحديد المهارات المطلوبة للطفل. أثناء الاجتماع: تقديم السجلات الطبية والمدرسية وأمثلة واقعية. مناقشة الطرق الفعالة في التعامل مع الطفل. السؤال عما يجب فعله في المنزل. المتابعة الدورية: ملاحظة التقدم، ومناقشة إدارة المؤسسة إذا لم يتحقق تقدم."},
+  {q: "ما أهمية الكتب والمجلات في التنشئة الاجتماعية للطفل؟", a: "المطبوعات تؤدي أدواراً هامة: تُزيد من خبرات الطفل تدريجياً. تُعرّفه على نماذج مختلفة من السلوكيات. تُنمّي الميول والمهارات والعادات القرائية. تُشبع حاجات الطفل للتخيل والمعرفة والاطلاع. تُساعد على إدراكه للعالم الداخلي والخارجي. وتُعدّ وسيلة تربوية ناجحة تُثير تفكيره وتحفّزه على طرح الأسئلة والاستفسار."},
+  {q: "كيف تُحقق الشراكة بين الأسرة والمدرسة الهدف المنشود من العملية التربوية؟", a: "الشراكة تُحقق التكامل بين ما يتعلمه الطفل في المدرسة وما يُمارسه في المنزل. عندما تعرف الأسرة حقوقها وتُشارك في القرارات، يحصل الطفل على دعم متناسق من المحيطين. تقليل التناقض في أساليب التربية بين البيت والمدرسة. التحقق من تطبيق الخطة العلاجية بأسلوبين متكاملين. كل ذلك يُحقق الهدف المنشود: إعداد الفرد ليحيا حياة كاملة وسعيدة."},
+];
+
+// ===== RENDER TF =====
+function renderTF() {
+  const container = document.getElementById('tf-questions');
+  tfData.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'tf-card';
+    card.innerHTML = `
+      <div class="tf-question">
+        <span class="qnum">${i+1}</span>
+        ${item.q}
+      </div>
+      <div class="tf-btns">
+        <button class="tf-btn true-btn" onclick="checkTF(${i}, true, this)">✅ صح</button>
+        <button class="tf-btn false-btn" onclick="checkTF(${i}, false, this)">❌ خطأ</button>
+      </div>
+      <div class="answer-bubble" id="tf-ans-${i}">
+        <div class="bubble-inner">${item.exp}</div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function checkTF(idx, userAnswer, btn) {
+  const item = tfData[idx];
+  const card = btn.closest('.tf-card');
+  const allBtns = card.querySelectorAll('.tf-btn');
+  allBtns.forEach(b => b.disabled = true);
+
+  if (userAnswer === item.correct) {
+    btn.classList.add('selected-correct');
+    spawnStars(btn.getBoundingClientRect().left, btn.getBoundingClientRect().top);
+  } else {
+    btn.classList.add('selected-wrong');
+    allBtns.forEach(b => {
+      if ((b.classList.contains('true-btn') && item.correct) || (b.classList.contains('false-btn') && !item.correct)) {
+        b.classList.add('selected-correct');
+      }
+    });
+  }
+  document.getElementById(`tf-ans-${idx}`).classList.add('show');
+}
+
+// ===== RENDER MCQ =====
+function renderMCQ() {
+  const container = document.getElementById('mcq-questions');
+  mcqData.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'mcq-card';
+    const letters = ['أ','ب','ج','د'];
+    let optsHTML = item.opts.map((o, oi) => `
+      <button class="mcq-option" onclick="checkMCQ(${i}, ${oi}, this)">
+        <span class="option-letter">${letters[oi]}</span>${o}
+      </button>
+    `).join('');
+    card.innerHTML = `
+      <div class="mcq-question"><span class="qnum" style="background:linear-gradient(135deg,#6BCB77,#87CEEB)">${i+1}</span> ${item.q}</div>
+      <div class="mcq-options">${optsHTML}</div>
+      <div class="gift-box" id="mcq-gift-${i}"><p>${item.exp}</p></div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function checkMCQ(qi, selectedIdx, btn) {
+  const item = mcqData[qi];
+  const card = btn.closest('.mcq-card');
+  const allOpts = card.querySelectorAll('.mcq-option');
+  allOpts.forEach((o, oi) => {
+    o.classList.add('revealed');
+    if (oi === item.correct) o.classList.add('correct');
+    else if (oi === selectedIdx && selectedIdx !== item.correct) o.classList.add('wrong');
+  });
+  const gift = document.getElementById(`mcq-gift-${qi}`);
+  gift.classList.add('show');
+  if (selectedIdx === item.correct) spawnStars(btn.getBoundingClientRect().left, btn.getBoundingClientRect().top);
+}
+
+// ===== RENDER ESSAY =====
+function renderEssay() {
+  const container = document.getElementById('essay-cards');
+  essayData.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'flip-card-container';
+    div.innerHTML = `
+      <div class="flip-card" id="flip-${i}" onclick="flipCard(${i})">
+        <div class="flip-front">
+          <span class="flip-emoji">💭</span>
+          <h3>السؤال ${i+1}</h3>
+          <p>${item.q}</p>
+          <div class="tap-hint">🔄 اضغطي للإجابة النموذجية</div>
+        </div>
+        <div class="flip-back">
+          <h3>✨ الإجابة النموذجية</h3>
+          <p>${item.a}</p>
+        </div>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function flipCard(idx) {
+  const card = document.getElementById(`flip-${idx}`);
+  card.classList.toggle('flipped');
+  if (card.classList.contains('flipped')) spawnStars();
+}
+
+// ===== INIT =====
+renderTF();
+renderMCQ();
+renderEssay();
+
+// Fix flip card height issues
+document.querySelectorAll('.flip-card').forEach(card => {
+  const front = card.querySelector('.flip-front');
+  const back = card.querySelector('.flip-back');
+  const h = Math.max(front.scrollHeight, back.scrollHeight, 200);
+  card.style.height = h + 'px';
+  front.style.minHeight = h + 'px';
+  back.style.minHeight = h + 'px';
+});
+</script>
+</body>
+</html>
